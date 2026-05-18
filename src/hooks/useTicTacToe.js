@@ -9,8 +9,10 @@ export function useTicTacToe() {
     const currentSquares = history[currentMove];
     const winner = calculateWinner(currentSquares);
 
+    const isDraw = !winner && currentSquares.every((square) =>square !== null)
+
     function handlePlay(i) {
-        if (winner || currentSquares[i]) return;
+        if (winner || currentSquares[i] || isDraw) return;
 
         const nextSquares = currentSquares.slice();
         nextSquares[i] = xIsNext ? 'X' : 'O';
@@ -24,9 +26,14 @@ export function useTicTacToe() {
         setCurrentMove(nextMove);
     }
 
-    const status = winner
-        ? `Winner: ${winner}`
-        : `Next player: ${xIsNext ? 'X' : 'O'}`;
+    let status;
+    if (winner) {
+        status = `Winner: ${winner}`;
+    } else if (isDraw) {
+        status = "It's a draw!";
+    } else {
+        status = `Next player: ${xIsNext ? 'X' : 'O'}`;
+    }
 
     return {
         squares: currentSquares,
