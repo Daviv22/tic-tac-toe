@@ -7,25 +7,32 @@ export default function Game() {
     const moves = history.map((_, move) => {
         const description = move > 0 ? `Go to move #${move}` : 'Go to game start';
         return (
-            <li key={move}>
-                <button onClick={() => jumpTo(move)} className={`
-                    w-full flex items-center justify-center gap-2 font-semibold 
-                    py-3 px-6 rounded-lg transition-colors duration-200 text-white
-                    ${move > 0 ? 'bg-purple-400 hover:bg-purple-500' : 'bg-purple-600 hover:bg-purple-700'}
-                    `}>{description}</button>
-            </li>
+            <button key={move} onClick={() => jumpTo(move)} className={`
+                w-full flex items-center justify-center gap-2 font-semibold 
+                py-3 px-6 rounded-lg transition-colors duration-200 text-white
+                ${move > 0 ? 'bg-purple-400 hover:bg-purple-500' : 'bg-purple-600 hover:bg-purple-700'}
+                `}>{description}
+            </button>
         );
     });
 
     return (
-        <div className="w-full flex items-center justify-center ">
-            <div className="bg-white rounded-xl shadow-2xl p-8">
-                <div className="status">{status}</div>
-                <Board squares={squares} onSquareClick={handlePlay} winner={winner}/>
+        <main className="overflow-y-hidden grid grid-cols-5 items-center bg-gray-50">
+            <div className="col-start-2 col-span-3 flex items-center justify-center">
+                <div className="w-96 bg-white rounded-xl shadow-2xl p-8">
+                    <div className="status">{status}</div>
+                    <Board squares={squares} onSquareClick={handlePlay} winner={winner}/>
+                </div>
             </div>
-            <div className="game-info">
-                <ol>{moves}</ol>
+            <div className="col-span-1 p-4 border-l border-gray-200 h-full flex flex-col justify-normal">
+                <h3 className="font-semibold mb-2">Histórico:</h3>
+                <div className="grid grid-rows-11 space-y-1">
+                    {moves}
+                    <button className="row-start-11 w-full flex items-center justify-center gap-2 bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200">
+                        Restart
+                    </button>
+                </div>
             </div>
-        </div>
+        </main>
     );
 }
