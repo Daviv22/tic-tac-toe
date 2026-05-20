@@ -38,6 +38,7 @@ export function useTicTacToe() {
     return {
         squares: currentSquares,
         status,
+        winner,
         history,
         handlePlay,
         jumpTo
