@@ -3,11 +3,11 @@ export default function Header() {
     return (
         <header className="w-full p-4">
             <div className="flex flex-col items-center justify-center gap-2">
-                <h1 className="text-4xl">Jogo da Velha</h1>
-                <div>
-                    <span>O</span>
-                    <span>X</span>
-                    <span>O</span>
+                <h1 className="text-4xl font-bold bg-linear-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">Jogo da Velha</h1>
+                <div className="flex items-center gap-3 px-6 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md shadow-lg">
+                    <span className="text-xl font-bold text-blue-500 drop-shadow-[0_0_8px_rgba(59,130,246,0.5)]">O</span>
+                    <span className="text-sm font-semibold text-zinc-500 uppercase tracking-widest px-2 border-x border-zinc-700">vs</span>
+                    <span className="text-xl font-bold text-pink-500 drop-shadow-[0_0_8px_rgba(236,72,153,0.5)]">X</span>
                 </div>
             </div>
         </header>

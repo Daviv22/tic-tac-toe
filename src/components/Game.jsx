@@ -29,7 +29,7 @@ export default function Game() {
                 <h3 className="font-semibold mb-2">Histórico:</h3>
                 <div className="grid grid-rows-11 space-y-1">
                     {moves}
-                    <button className="row-start-11 w-full flex items-center justify-center gap-2 bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200">
+                    <button className="row-start-11 w-full flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200">
                         <RotateCcw size={20} />
                         Restart
                     </button>
