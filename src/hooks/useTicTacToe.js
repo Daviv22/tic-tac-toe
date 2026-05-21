@@ -41,7 +41,8 @@ export function useTicTacToe() {
         winner,
         history,
         handlePlay,
-        jumpTo
+        jumpTo,
+        xIsNext
     };
 }
 
