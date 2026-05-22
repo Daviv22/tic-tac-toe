@@ -1,8 +1,8 @@
-let aiPrecision = 100; // 100 = Imbatível
+let aiPrecision = 75; // 100 = Imbatível
 
 export const setAiPercentage = (percentage) => { aiPrecision = percentage; };
 
-const evaluateState = (board, aiSign, humanSign) => {
+const evaluateState = (board, aiSign) => {
     if (board.checkForWin()) {
         return board.getLastPlayerSign() === aiSign ? { score: 10 } : { score: -10 };
     }

@@ -2,6 +2,7 @@ import { useTicTacToe } from '../hooks/useTicTacToe';
 import { Board } from './Board';
 import { RotateCcw } from "lucide-react";
 import Header from './Header';
+import Difficulty from './Difficulty';
 
 export default function Game() {
     const { squares, status, winner, history, setHistory, setCurrentMove, handlePlay, jumpTo, xIsNext } = useTicTacToe();
@@ -29,7 +30,7 @@ export default function Game() {
             <main className="overflow-y-hidden grid grid-cols-5 items-center bg-gray-50">
                 <div className="col-start-2 col-span-3 flex items-center justify-center">
                     <div className="w-96 bg-white rounded-xl shadow-2xl p-8">
-                        <div className="status">{status}</div>
+                        <Difficulty />
                         <Board squares={squares} onSquareClick={handlePlay} winner={winner}/>
                     </div>
                 </div>
