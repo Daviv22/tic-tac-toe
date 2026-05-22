@@ -7,7 +7,7 @@ export default function Difficulty () {
     }
 
     return (
-        <div className="flex min-h-25 items-center justify-center bg-gray-50 p-4 rounded-xl">
+        <div className="flex min-h-25 items-center justify-center p-4 rounded-xl">
             <form className="w-full max-w-xs">
                 <select onChange={handleChange} defaultValue="75" name="levels" className="w-full appearance-none rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-2.5 pr-10 text-gray-900 dark:text-gray-100 shadow-sm transition-all focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 cursor-pointer font-medium text-sm">
                     <option value="0" className="text-green-600 dark:text-green-400 font-medium">Easy</option>
