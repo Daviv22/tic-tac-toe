@@ -40,6 +40,8 @@ export function useTicTacToe() {
         status,
         winner,
         history,
+        setHistory,
+        setCurrentMove,
         handlePlay,
         jumpTo,
         xIsNext
