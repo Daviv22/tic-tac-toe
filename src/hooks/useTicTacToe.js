@@ -82,18 +82,8 @@ export function useTicTacToe() {
         setCurrentMove(nextMove);
     }
 
-    let status;
-    if (winner) {
-        status = `Winner: ${winner}`;
-    } else if (isDraw) {
-        status = "It's a draw!";
-    } else {
-        status = `Next player: ${xIsNext ? 'X' : 'O'}`;
-    }
-
     return {
         squares: currentSquares,
-        status,
         winner,
         history,
         setHistory,

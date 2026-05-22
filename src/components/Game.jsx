@@ -5,7 +5,7 @@ import Header from './Header';
 import Difficulty from './Difficulty';
 
 export default function Game() {
-    const { squares, status, winner, history, setHistory, setCurrentMove, handlePlay, jumpTo, xIsNext } = useTicTacToe();
+    const { squares, winner, history, setHistory, setCurrentMove, handlePlay, jumpTo, xIsNext } = useTicTacToe();
 
     const moves = history.map((_, move) => {
         const description = move > 0 ? `Go to move #${move}` : 'Go to game start';
