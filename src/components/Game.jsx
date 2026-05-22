@@ -3,9 +3,10 @@ import { Board } from './Board';
 import { RotateCcw } from "lucide-react";
 import Header from './Header';
 import Difficulty from './Difficulty';
+import ShowWinner from './ShowWinner';
 
 export default function Game() {
-    const { squares, winner, history, setHistory, setCurrentMove, handlePlay, jumpTo, xIsNext } = useTicTacToe();
+    const { squares, winner, isDraw, history, setHistory, setCurrentMove, handlePlay, jumpTo, xIsNext } = useTicTacToe();
 
     const moves = history.map((_, move) => {
         const description = move > 0 ? `Go to move #${move}` : 'Go to game start';
@@ -28,6 +29,7 @@ export default function Game() {
         <>
             <Header xIsNext={xIsNext}/>
             <main className="overflow-y-hidden grid grid-cols-5 items-center bg-gray-50">
+                <ShowWinner winner={winner} isDraw={isDraw} duration={3000} onClose={restartGame} />
                 <div className="col-start-2 col-span-3 flex items-center justify-center">
                     <div className="w-96 bg-white rounded-xl shadow-2xl p-8">
                         <Difficulty />
